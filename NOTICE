@@ -1,0 +1,23 @@
+Bandstand
+Copyright (c) 2026 Joel Vivian. Licensed under the MIT License (see LICENSE).
+
+Third-party material
+--------------------
+
+fonts/SpaceGrotesk-Variable.ttf
+  Space Grotesk. Copyright 2020 The Space Grotesk Project Authors
+  (https://github.com/floriankarsten/space-grotesk)
+  Licensed under the SIL Open Font License, Version 1.1 (see fonts/OFL.txt).
+
+fonts/SpaceMono-Regular.ttf, fonts/SpaceMono-Bold.ttf
+  Space Mono. Copyright 2016 The Space Mono Project Authors
+  (https://github.com/googlefonts/spacemono)
+  Licensed under the SIL Open Font License, Version 1.1 (see fonts/OFL.txt).
+
+The font files are redistributed unmodified.
+
+The rEFInd theme's font.png is a bitmap of Space Mono Bold, which rEFInd uses
+as its menu font. That makes it a Modified Version of Space Mono, so it is
+also licensed under the SIL Open Font License 1.1, not the MIT License. The
+other rEFInd images only show text set in the fonts; like any document made
+with them, they fall under the MIT License with the rest of this project.
