@@ -6,6 +6,7 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, w
 import { createHash } from "node:crypto";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildSync } from "esbuild";
 import { zip } from "./src/zip.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -14,6 +15,7 @@ const OUT = join(ROOT, "release");
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const version = process.env.BANDSTAND_VERSION || pkg.version;
 const name = (s, ext) => `bandstand-${s}-${version}.${ext}`;
+const bootstraps = ["install.sh", "install.ps1"];
 
 /** Every file under dir, as zip entries named `prefix/<relative path>`. */
 const walk = (dir, prefix) =>
@@ -24,6 +26,32 @@ const walk = (dir, prefix) =>
   });
 const file = (path, as = path) => ({ name: as, data: readFileSync(join(ROOT, path)) });
 const legal = (prefix = "") => [file("LICENSE", `${prefix}LICENSE`), file("NOTICE", `${prefix}NOTICE`)];
+
+// Keep the release installer self-contained. Dependencies are needed at build time only.
+const installer = buildSync({
+  absWorkingDir: ROOT,
+  entryPoints: ["install.mjs"],
+  bundle: true,
+  platform: "node",
+  mainFields: ["module", "main"],
+  format: "esm",
+  target: "node22",
+  write: false,
+  metafile: true,
+});
+const bundledPackages = new Map();
+for (const input of Object.keys(installer.metafile.inputs)) {
+  const modulePath = input.split("node_modules/").at(-1);
+  if (modulePath === input) continue;
+  const name = modulePath.split("/").slice(0, modulePath.startsWith("@") ? 2 : 1).join("/");
+  const folder = input.slice(0, input.lastIndexOf("node_modules/")) + "node_modules/" + name;
+  bundledPackages.set(folder, name);
+}
+const installerLicences = [...bundledPackages].flatMap(([folder, name]) =>
+  readdirSync(join(ROOT, folder))
+    .filter((f) => /^(licen[cs]e|notice)(\.|$)/i.test(f))
+    .map((f) => file(`${folder}/${f}`, `licenses/installer/${name}/${f}`)),
+);
 
 const archives = {
   [name("zed", "zip")]: walk(join(DIST, "zed"), "bandstand"),
@@ -50,13 +78,16 @@ const archives = {
     ...walk(DIST, "dist"),
     ...walk(join(ROOT, "fonts"), "fonts"),
     ...walk(join(ROOT, "docs/screenshots"), "docs/screenshots"),
-    ...["install.mjs", "package.json", "README.md", "LICENSE", "NOTICE"].map((f) => file(f)),
+    { name: "install.mjs", data: installer.outputFiles[0].contents },
+    ...installerLicences,
+    ...[...bootstraps, "package.json", "README.md", "LICENSE", "NOTICE"].map((f) => file(f)),
   ],
 };
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const [file, entries] of Object.entries(archives)) writeFileSync(join(OUT, file), zip(entries));
+for (const bootstrap of bootstraps) copyFileSync(join(ROOT, bootstrap), join(OUT, bootstrap));
 copyFileSync(join(DIST, "vscode/bandstand.vsix"), join(OUT, name("vscode", "vsix")));
 copyFileSync(join(DIST, "t3code/bandstand.json"), join(OUT, name("t3code", "json")));
 

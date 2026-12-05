@@ -39,3 +39,9 @@ jobs:
           node release.mjs
           for archive in release/*.zip release/*.vsix; do unzip -tq "$archive"; done
           (cd release && sha256sum --check --quiet SHA256SUMS)
+          sh -n release/install.sh
+          version=$(node -p 'require("./package.json").version')
+          installer_dir=$(mktemp -d)
+          trap 'rm -rf "$installer_dir"' EXIT
+          unzip -q "release/bandstand-${version}.zip" -d "$installer_dir"
+          node "$installer_dir/install.mjs" --help

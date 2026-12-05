@@ -1,6 +1,6 @@
 {
   "name": "bandstand-theme",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Bandstand light and dark themes for editors, terminals, and apps.",
   "type": "module",
@@ -17,7 +17,12 @@
     "@resvg/resvg-js": "^2.6.2"
   },
   "devDependencies": {
+    "@clack/prompts": "1.9.0",
     "@tailwindcss/cli": "4.3.5",
-    "tailwindcss": "4.3.5"
+    "esbuild": "0.28.2",
+    "jsonc-parser": "3.3.1",
+    "luaparse": "0.3.1",
+    "tailwindcss": "4.3.5",
+    "toml-eslint-parser": "0.10.0"
   }
 }

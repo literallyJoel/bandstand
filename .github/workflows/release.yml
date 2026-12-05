@@ -86,7 +86,7 @@ jobs:
         shell: bash
         run: |
           cd release
-          assets=(*.zip *.vsix *.json SHA256SUMS)
+          assets=(*.zip *.vsix *.json install.sh install.ps1 SHA256SUMS)
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${assets[@]}" --clobber
           else
