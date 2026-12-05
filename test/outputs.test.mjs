@@ -148,3 +148,23 @@ test("rEFInd: config and every image it references", { skip: !existsSync(join(DI
   }
 });
 
+test("Android: Kotlin constants and colour resources for both modes", () => {
+  const kt = read("android/java/bandstand/Bandstand.kt");
+  assert.match(kt, /^package bandstand$/m);
+  for (const obj of ["Dark", "Light"]) {
+    const body = kt.split(`object ${obj} {`)[1].split("\n    }")[0];
+    for (const k of Object.keys(modes.dark.ui)) {
+      assert.match(body, new RegExp(`const val ${k.toUpperCase().replace(/-/g, "_")}: Int = 0xFF[0-9A-F]{6}\\.toInt\\(\\)`), `${obj}.${k}`);
+    }
+  }
+  assert.equal((kt.match(/\{/g) || []).length, (kt.match(/\}/g) || []).length, "balanced braces");
+  for (const dir of ["values", "values-night"]) {
+    const xml = read(`android/res/${dir}/bandstand_colors.xml`);
+    const colours = [...xml.matchAll(/<color name="(bandstand_[a-z_]+)">#FF[0-9A-F]{6}<\/color>/g)];
+    assert.equal(colours.length, Object.keys(modes.dark.ui).length + 3, dir);
+    assert.equal((xml.match(/<color /g) || []).length, colours.length, `${dir}: every colour well-formed`);
+  }
+  for (const f of ["SpaceGrotesk-Variable.ttf", "SpaceMono-Regular.ttf", "SpaceMono-Bold.ttf", "OFL.txt"]) {
+    assert.ok(existsSync(join(DIST, "android/assets/bandstand", f)), `${f} ships with the app`);
+  }
+});

@@ -60,6 +60,10 @@ The stylesheet provides semantic utilities such as `bg-background`, `text-muted-
 
 For other tools, `tokens.json` contains the resolved light and dark palettes.
 
+### Android
+
+Copy the contents of `dist/android/` or the Android ZIP into your app’s `src/main/`, preserving the `java/`, `res/`, and `assets/` layout. Use `@color/bandstand_*` for resources that follow Android’s light and dark configuration, or use `bandstand.Bandstand.Light` and `bandstand.Bandstand.Dark` in Kotlin. The Kotlin helpers require Android API 26 or newer and load the fonts from `assets/bandstand/`.
+
 ### rEFInd
 
 Copy the `bandstand` theme folder from `dist/refind/` or the rEFInd ZIP to `themes/bandstand` next to `refind.conf` on your EFI System Partition. Add this line to `refind.conf`.

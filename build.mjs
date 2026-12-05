@@ -23,6 +23,7 @@ const targets = {
   vscode: "./targets/vscode.mjs",
   zed: "./targets/zed.mjs",
   t3code: "./targets/t3code.mjs",
+  android: "./targets/android.mjs", // Kotlin constants, colour resources, and fonts
   terminals: "./targets/terminals.mjs",
   refind: "./targets/refind.mjs",
   preview: "./targets/preview.mjs", // dist/preview.html: palette swatches and samples

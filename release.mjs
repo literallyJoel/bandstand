@@ -43,6 +43,7 @@ const archives = {
     ...legal("bandstand/"),
     file("fonts/OFL.txt", "bandstand/OFL.txt"),
   ],
+  [name("android", "zip")]: [...walk(join(DIST, "android"), ""), ...legal("licenses/bandstand-")],
   [name("fonts", "zip")]: walk(join(ROOT, "fonts"), "fonts"),
   // Everything, plus the installer: unzip and run `node install.mjs`.
   [`bandstand-${version}.zip`]: [
