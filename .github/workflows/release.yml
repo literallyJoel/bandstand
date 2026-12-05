@@ -1,9 +1,11 @@
-# Matching v* tags publish the packaged themes to GitHub Releases.
+# Release Please proposes versions from Conventional Commits on main.
+# Merging a release PR or pushing a matching v* tag publishes the themes.
 # Manual runs package the themes as a downloadable artifact.
 name: Release
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
 
@@ -18,8 +20,29 @@ env:
   BANDSTAND_REPOSITORY: ${{ github.server_url }}/${{ github.repository }}
 
 jobs:
+  version:
+    name: Propose a version or prepare a release
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        id: release
+
   build:
     name: Build and package
+    needs: version
+    if: >-
+      !cancelled() &&
+      (github.event_name == 'workflow_dispatch' ||
+      github.ref_type == 'tag' ||
+      (needs.version.result == 'success' && needs.version.outputs.tag != ''))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -29,6 +52,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ needs.version.outputs.tag || github.ref }}
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -38,15 +62,17 @@ jobs:
       - name: Check the version
         id: version
         shell: bash
+        env:
+          AUTOMATIC_TAG: ${{ needs.version.outputs.tag }}
         run: |
           version=$(node -p 'require("./package.json").version')
-          tag=
-          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+          tag="$AUTOMATIC_TAG"
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_TYPE" == tag ]]; then
             tag="$GITHUB_REF_NAME"
-            if [[ "$tag" != "v$version" ]]; then
-              printf 'Tag %s does not match package.json version %s.\n' "$tag" "$version" >&2
-              exit 1
-            fi
+          fi
+          if [[ -n "$tag" && "$tag" != "v$version" ]]; then
+            printf 'Tag %s does not match package.json version %s.\n' "$tag" "$version" >&2
+            exit 1
           fi
           printf 'version=%s\ntag=%s\n' "$version" "$tag" >> "$GITHUB_OUTPUT"
 
@@ -67,7 +93,7 @@ jobs:
   github:
     name: GitHub release
     needs: build
-    if: github.event_name == 'push' && needs.build.outputs.tag != ''
+    if: needs.build.outputs.tag != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -87,8 +113,11 @@ jobs:
         run: |
           cd release
           assets=(*.zip *.vsix *.json install.sh install.ps1 SHA256SUMS)
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          if draft=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null); then
             gh release upload "$TAG" "${assets[@]}" --clobber
+            if [[ "$draft" == true ]]; then
+              gh release edit "$TAG" --draft=false
+            fi
           else
             gh release create "$TAG" "${assets[@]}" --verify-tag --generate-notes
           fi
