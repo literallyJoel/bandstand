@@ -1,0 +1,41 @@
+# Validates the canonical palette and every generated format on each branch
+# commit. Tags are left to the release workflow.
+name: Test
+
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Palette and outputs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      # Builds with --strict (contrast problems fail), then runs test/*.test.mjs.
+      - name: Validate the palette and generated themes
+        run: npm test
+
+      - name: Check the release archives
+        run: |
+          node release.mjs
+          for archive in release/*.zip release/*.vsix; do unzip -tq "$archive"; done
+          (cd release && sha256sum --check --quiet SHA256SUMS)
