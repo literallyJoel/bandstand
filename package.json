@@ -1,0 +1,23 @@
+{
+  "name": "bandstand-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bandstand light and dark themes for editors, terminals, and apps.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --strict && node --test",
+    "release": "node release.mjs",
+    "install-themes": "node install.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "optionalDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
