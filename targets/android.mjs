@@ -19,7 +19,7 @@ const DOCS = {
   background: "Page background.",
   card: "Raised panels and cards.",
   popover: "Menus, dialogs and anything floating above cards.",
-  primary: "The main action colour (orange). Text on it uses PRIMARY_FOREGROUND.",
+  primary: "The main action colour (plum in light, cream in dark). Text on it uses PRIMARY_FOREGROUND.",
   muted: "Hover and quiet fills.",
   accent: "Selected items (plum in dark, blush in light).",
   outline: "The 1.5dp outline around cards and controls.",
