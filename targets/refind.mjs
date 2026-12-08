@@ -94,7 +94,7 @@ export default async () => {
     <rect x="63" y="46" width="124" height="104" rx="14" fill="${C.readout}" stroke="${C.outline}" stroke-width="2.5"/>
     <circle cx="81" cy="62" r="5" fill="${C.orange}"/><circle cx="97" cy="62" r="5" fill="${C.sun}"/><circle cx="113" cy="62" r="5" fill="${C.teal}"/>
     <path d="M84 92 L104 108 L84 124" fill="none" stroke="${C.sun}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="114" y="118" width="40" height="9" rx="4.5" fill="${C.primary}"/>`;
+    <rect x="114" y="118" width="40" height="9" rx="4.5" fill="${C.orange}"/>`;
   for (const f of ["os_linux.png", "os_pop.png", "os_unknown.png"]) osIcon(f, f === "os_unknown.png" ? "Other" : "Pop!_OS", term);
 
   // ---------- Selection highlights ----------

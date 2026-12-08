@@ -25,7 +25,7 @@ function style(s) {
     border: s.borderSubtle,
     "border.variant": s.borderSubtle,
     "border.focused": s.focus,
-    "border.selected": s.accent,
+    "border.selected": s.indicator,
     "border.transparent": "#00000000",
     "border.disabled": alpha(s.borderSubtle, 0.5),
     "elevated_surface.background": s.raised,

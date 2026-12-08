@@ -77,10 +77,13 @@ export function semantic(mode) {
     focus: ui.ring,
     link: ui.link,
 
+    // Primary actions: buttons, badges and other filled controls.
     accent: ui.primary,
     accentFg: ui["primary-foreground"],
     accentHover: dark ? mix(ui.primary, "#ffffff", 0.15) : mix(ui.primary, "#000000", 0.07),
-    accentText: dark ? ui.primary : ui.link, // orange that is readable as text
+    // Orange marks what is active: tab and panel borders, progress, peek views.
+    indicator: ui.orange,
+    accentText: dark ? ui.orange : ui.link, // orange that is readable as text
     cursor: dark ? ui.sun : ui.link,
     // Band colours when used as text/lines on bg (the light-mode fills are too pale).
     bandText: dark

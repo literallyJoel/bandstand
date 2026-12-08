@@ -48,7 +48,9 @@ export const modes = {
       "card-foreground": "@foreground",
       popover: "#fff4dc",
       "popover-foreground": "@foreground",
-      primary: "#f47745",
+      // Primary actions are a soft peach, which carries plum text better than
+      // the saturated orange the bands use.
+      primary: "#f9a77e",
       "primary-foreground": "#2b1b28",
       secondary: "#f7d172",
       "secondary-foreground": "#382532",
@@ -112,7 +114,7 @@ export const modes = {
       "card-foreground": "@foreground",
       popover: "#3e2c42",
       "popover-foreground": "@foreground",
-      primary: "#ff9862",
+      primary: "#ffb48c",
       "primary-foreground": "#311b2b",
       secondary: "#ebc069",
       "secondary-foreground": "#311d2a",

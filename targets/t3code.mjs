@@ -52,7 +52,7 @@ function roles(s) {
     codeForeground: s.dark ? ui["readout-ink"] : s.fg,
     searchMatchBackground: ui.sun,
     searchMatchForeground: ink.ink,
-    searchMatchActiveBackground: s.accent,
+    searchMatchActiveBackground: s.indicator,
     searchMatchActiveForeground: ink.ink,
     sidebar: s.sunken,
     sidebarForeground: s.fg,
