@@ -106,6 +106,11 @@ code, pre, kbd, .chat-markdown-codeblock, [data-slot="tooltip-popup"] { font-fam
 }
 /* outlined cards with a hard offset shadow */
 [data-slot="composer-host"] { ${card("3px 3px")} border-radius: 0.9rem !important; }
+/* A tab attached above the composer, such as the prompt stash, moves T3 Code's
+   frame from the host to the main surface below the tab, so the card follows it. */
+[data-slot="composer-shell"]:has([data-composer-banner-surface="attached"]) [data-slot="composer-host"] { border-color: transparent !important; box-shadow: none !important; }
+[data-slot="composer-shell"]:has([data-composer-banner-surface="attached"]) [data-chat-composer-main-surface] { ${card("3px 3px")} }
+[data-slot="composer-shell"]:has([data-composer-banner-surface="attached"]) [data-chat-composer-main-surface]::after { display: none !important; }
 [data-user-message-bubble] { ${card("2px 2px")} margin-right: 2px; }
 [data-slot="dialog-popup"], [data-slot="popover-popup"], [data-slot="menu-popup"], [data-thread-details-card] { ${card("3px 3px")} }
 .chat-markdown-codeblock { border: 1.5px solid var(--bs-outline) !important; border-radius: 0.65rem !important; }
