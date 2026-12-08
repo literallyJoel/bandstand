@@ -44,6 +44,8 @@ test("text colours are readable", () => {
     check("foreground", ui.foreground, ui.background, 7);
     check("muted-foreground", ui["muted-foreground"], ui.background, 4.5);
     check("readout-ink", ui["readout-ink"], ui.readout, 7);
+    check("primary-foreground", ui["primary-foreground"], ui.primary, 7);
+    check("secondary-foreground", ui["secondary-foreground"], ui.secondary, 4.5);
     for (const [k, v] of Object.entries(syntax)) check(`syntax.${k}`, v, ui.background, k === "comment" || k === "punctuation" ? 3 : 4.5);
     const term = mode === "dark" ? ui.readout : ui.background;
     for (const k of ANSI_KEYS.filter((k) => !["black", "white", "brightWhite"].includes(k))) check(`ansi.${k}`, ansi[k], term, 3);
