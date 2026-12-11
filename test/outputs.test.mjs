@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
-import { modes } from "../src/palette.mjs";
+import { ink, modes, radius } from "../src/palette.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -166,5 +166,20 @@ test("Android: Kotlin constants and colour resources for both modes", () => {
   }
   for (const f of ["SpaceGrotesk-Variable.ttf", "SpaceMono-Regular.ttf", "SpaceMono-Bold.ttf", "OFL.txt"]) {
     assert.ok(existsSync(join(DIST, "android/assets/bandstand", f)), `${f} ships with the app`);
+  }
+});
+
+const registry = JSON.parse(readFileSync(join(ROOT, "registry.json"), "utf8"));
+const theme = registry.items.find((item) => item.name === "theme");
+
+test("shadcn: the theme supplies Tailwind colours in both modes and shared defaults on :root", () => {
+  assert.equal(theme.type, "registry:theme");
+  const { light, dark } = theme.cssVars;
+  assert.equal(light.radius, radius);
+  assert.equal(light.ink, ink.ink);
+  for (const [mode, vars] of Object.entries({ light, dark })) {
+    for (const [name, colour] of Object.entries(json("tokens.json")[mode].ui)) {
+      assert.equal(vars[name], colour, `${mode} --${name}`);
+    }
   }
 });

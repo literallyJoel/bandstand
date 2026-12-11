@@ -46,6 +46,9 @@ export const resolved = (mode) => {
   return { ui: resolveAll(ui, ui), ansi: resolveAll(ansi, ui), syntax: resolveAll(syntax, ui) };
 };
 
+/** A font stack as a CSS font-family value. */
+export const font = (list) => list.map((f) => (/\s/.test(f) ? `"${f}"` : f)).join(", ");
+
 // ---------- semantic roles ----------
 /** Editor-oriented roles for one mode, derived from the canonical palette. */
 export function semantic(mode) {

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs --strict && node --test",
+    "test": "node build.mjs --strict --check-registry && node --test",
     "release": "node release.mjs",
     "install-themes": "node install.mjs"
   },

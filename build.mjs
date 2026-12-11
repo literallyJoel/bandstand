@@ -1,4 +1,4 @@
-// Builds every target from src/palette.mjs into dist/.
+// Builds every target from src/palette.mjs into dist/ and the root registry.json.
 //   node build.mjs            build everything
 //   node build.mjs zed vscode build only these targets
 //   node build.mjs --strict   fail (rather than warn) on hard-to-read colours
@@ -27,6 +27,7 @@ const targets = {
   terminals: "./targets/terminals.mjs",
   refind: "./targets/refind.mjs",
   preview: "./targets/preview.mjs", // dist/preview.html: palette swatches and samples
+  shadcn: "./targets/shadcn.mjs", // registry.json at the repo root (committed)
   tokens: null, // resolved palette as JSON, for anything else
 };
 
@@ -72,7 +73,11 @@ for (const name of names) {
   const dirs = new Set(files.map((f) => f.path.split("/")[0]).filter((d) => !d.includes(".")));
   for (const d of dirs) rmSync(join(DIST, d), { recursive: true, force: true });
   for (const f of files) {
-    const out = join(DIST, f.path);
+    const out = join(name === "shadcn" ? ROOT : DIST, f.path);
+    if (name === "shadcn" && args.includes("--check-registry")) {
+      if (readFileSync(out, "utf8") !== f.content) throw new Error("Stale registry.json. Run `node build.mjs shadcn`.");
+      continue;
+    }
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, f.content);
   }

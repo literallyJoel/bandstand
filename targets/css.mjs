@@ -1,8 +1,8 @@
 // Plain CSS custom properties and a Tailwind v4 theme on top of them.
 import { meta, fonts, radius, bands, ink, modes } from "../src/palette.mjs";
+import { font } from "../src/lib.mjs";
 
 const HEADER = `/* ${meta.name}: generated from src/palette.mjs. Do not edit by hand. */\n`;
-const font = (list) => list.map((f) => (/\s/.test(f) ? `"${f}"` : f)).join(", ");
 const value = (v) => (v.startsWith("@") ? `var(--${v.slice(1)})` : v);
 // --bands and --graph-paper reference other variables, so they are repeated in
 // every block: a var() is resolved where it is declared, not where it is used.
