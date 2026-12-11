@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
+import { buildSync } from "esbuild";
 import { ink, modes, radius } from "../src/palette.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -180,6 +181,35 @@ test("shadcn: the theme supplies Tailwind colours in both modes and shared defau
   for (const [mode, vars] of Object.entries({ light, dark })) {
     for (const [name, colour] of Object.entries(json("tokens.json")[mode].ui)) {
       assert.equal(vars[name], colour, `${mode} --${name}`);
+    }
+  }
+});
+
+test("shadcn: each item declares the files and packages its bundle imports", () => {
+  const items = new Map(registry.items.map((item) => [`literallyJoel/bandstand/${item.name}`, item]));
+  assert.equal(items.size, registry.items.length, "duplicate registry item");
+  const sources = registry.items.filter((item) => item.files);
+  const { inputs } = buildSync({
+    entryPoints: ["./registry/**/*.ts", "./registry/**/*.tsx"],
+    bundle: true, packages: "external", metafile: true, write: false, outdir: "dist",
+  }).metafile;
+
+  const published = sources.flatMap((item) => item.files.map((file) => file.path));
+  assert.deepEqual(published.sort(), Object.keys(inputs).sort(), "publish every registry source once");
+
+  for (const item of sources) {
+    const files = item.registryDependencies.flatMap((address) => {
+      assert.ok(items.has(address), `${item.name}: missing dependency ${address}`);
+      return items.get(address).files.map((file) => file.path);
+    });
+    const packages = ["react", ...item.dependencies];
+    for (const file of item.files) {
+      for (const { path, external } of inputs[file.path].imports) {
+        const installed = external
+          ? packages.some((pkg) => path === pkg || path.startsWith(pkg + "/"))
+          : files.includes(path);
+        assert.ok(installed, `${file.path}: missing dependency ${path}`);
+      }
     }
   }
 });
