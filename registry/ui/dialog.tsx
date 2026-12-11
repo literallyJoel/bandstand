@@ -43,7 +43,7 @@ function DialogContent({
         className={baseClassName(
           [
             "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl",
-            "bg-popover p-4 text-xs/relaxed text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none",
+            "border-[1.5px] border-outline bg-popover p-4 text-xs/relaxed text-popover-foreground shadow-[6px_6px_var(--shadow)] duration-100 outline-none",
             "sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out",
             "data-closed:fade-out-0 data-closed:zoom-out-95",
           ],
@@ -97,7 +97,10 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={baseClassName("text-sm font-medium", className)}
+      className={baseClassName(
+        "font-sans text-[1.4rem] leading-[1.1] font-medium",
+        className
+      )}
       {...props}
     />
   )

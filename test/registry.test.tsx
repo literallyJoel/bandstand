@@ -44,3 +44,9 @@ test("ComboboxInput renders a labelled trigger and disables both controls", () =
   assert.match(html, /<button [^>]*aria-label="Toggle options"/)
   assert.match(html, /<button [^>]*disabled=""/)
 })
+
+test("Button lets callers replace the default hard shadow", () => {
+  const html = render(<Button className="shadow-none">Flat</Button>)
+  assert.match(html, /(?: |")shadow-none(?: |")/)
+  assert.doesNotMatch(html, /shadow-\[/)
+})
