@@ -79,6 +79,18 @@ The stylesheet provides semantic utilities such as `bg-background`, `text-muted-
 
 For other tools, `tokens.json` contains the resolved light and dark palettes.
 
+### shadcn/ui registry
+
+In a React project set up with shadcn/ui, Tailwind CSS v4 and CSS variables, install the Bandstand theme and the components you need. For example, to add a button, run the following from your project root.
+
+```sh
+npx shadcn@latest add literallyJoel/bandstand/theme literallyJoel/bandstand/button
+```
+
+The theme updates your global stylesheet. Use the `.dark` class for dark mode and load the fonts separately. Components use Base UI and install their dependencies automatically. Review prompts before replacing components you’ve customised.
+
+Browse [all components](registry/ui/) or run `npx shadcn@latest list literallyJoel/bandstand`. To pin an item, append `#` and a release tag or full commit SHA that contains the registry to its address. [shadcn resolves dependencies separately](https://ui.shadcn.com/docs/registry/github#dependency-refs), so Bandstand’s component dependencies still come from the default branch.
+
 ### Android
 
 Copy the contents of `dist/android/` or the Android ZIP into your app’s `src/main/`, preserving the `java/`, `res/`, and `assets/` layout. Use `@color/bandstand_*` for resources that follow Android’s light and dark configuration, or use `bandstand.Bandstand.Light` and `bandstand.Bandstand.Dark` in Kotlin. The Kotlin helpers require Android API 26 or newer and load the fonts from `assets/bandstand/`.
@@ -115,7 +127,7 @@ npm test
 
 Edit `src/palette.mjs` to change the shared palette. Each mode defines UI, syntax, and ANSI colours. The shared `ink` colours provide text and outlines on bright accent fills. An `@name` value references a UI token in the same mode. `src/lib.mjs` resolves those aliases and derives shared editor roles such as selection, sidebar, and diff colours.
 
-Run `node build.mjs zed vscode` to build just those targets. `npm test` does a strict build, checks contrast and output formats, and compiles a Tailwind fixture. Build output goes into the ignored `dist/` directory. Open `dist/preview.html` to review palette changes.
+Run `node build.mjs zed vscode` to build just those targets. `npm test` does a strict build, checks contrast and output formats, compiles a Tailwind fixture, and type-checks and renders registry components. Build output goes into the ignored `dist/` directory, except for the committed [registry.json](registry.json). Run `node build.mjs shadcn` after changing the palette, registry items or their imports. Open `dist/preview.html` to review palette changes.
 
 From a built checkout, run `npm run install-themes` to open the app picker, or pass app names with `npm run install-themes -- zed ghostty`. On macOS and Linux the local installer links Zed and supported terminal themes into `dist/`, so those installations pick up rebuilds from the same checkout. Use `--copy` for files that can be updated independently. Re-run the installer to update the VSIX or the copied T3 Code theme.
 
