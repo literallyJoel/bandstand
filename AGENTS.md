@@ -4,6 +4,7 @@
 
 - Treat `src/palette.mjs` as the source of truth for both modes. Use `resolved(mode)` from `src/lib.mjs` for palette values and `semantic(mode)` for shared app roles. Put format-specific mappings in `targets/`.
 - Register new targets in `build.mjs` and validate their output in `test/outputs.test.mjs`. Build output belongs in `dist/` and packaged assets belong in `release/`. Both directories are generated and ignored by Git.
+- The `shadcn` target writes `registry.json` at the repo root, because shadcn's GitHub registries read it there. It is generated but committed: run `node build.mjs shadcn` after changing the palette or the target, or `npm test` fails on a stale file.
 - Review Light and Dark together after visual changes. Refresh the README screenshots when the displayed palette changes. Keep interaction instructions on the live preview and out of the static screenshots.
 
 ## Build and verify
