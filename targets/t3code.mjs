@@ -31,14 +31,17 @@ function roles(s) {
     placeholder: s.fgSubtle,
     secondaryLabel: mix(s.fgMuted, s.bg, 0.15),
     iconMuted: mix(s.fgMuted, s.bg, 0.25),
+    // T3 Code uses the *Foreground roles as status text on ordinary surfaces
+    // (toasts, alerts, the context counter), not as text on a solid fill, so
+    // they take the readable status colour rather than the ink for fills.
     error: s.error,
-    errorForeground: s.onStatus,
+    errorForeground: s.error,
     errorSurface: s.errorSurface,
     warning: s.warning,
-    warningForeground: s.onStatus,
+    warningForeground: s.warning,
     warningSurface: s.warningSurface,
     update: s.dark ? ui.teal : ui.positive,
-    updateForeground: s.onStatus,
+    updateForeground: s.dark ? ui.teal : ui.positive,
     updateSurface: s.successSurface,
     accentSurface: s.active,
     accentSurfaceForeground: s.activeFg,

@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
 import { buildSync } from "esbuild";
 import { ink, modes, radius } from "../src/palette.mjs";
+import { contrast } from "../src/lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -102,6 +103,19 @@ test("T3 Code: only known roles, all colours", () => {
   assert.notEqual(light.terminalBackground, light.codeBackground, "the terminal keeps its dark readout");
   assert.ok(theme.css.length < 100_000, "css under T3 Code's limit");
   assert.doesNotMatch(theme.css, /@import|url\(/, "T3 Code css cannot load files");
+});
+
+test("T3 Code: status foregrounds are readable as text on its surfaces", () => {
+  const theme = json("t3code/bandstand.json");
+  for (const [mode, set] of [["dark", theme.colors], ["light", theme.variants.light]]) {
+    // T3 Code sets toasts, alerts and the context counter in these colours.
+    for (const role of ["errorForeground", "warningForeground", "updateForeground"]) {
+      for (const surface of ["canvas", "surface", "surfaceRaised"]) {
+        const ratio = contrast(set[role], set[surface]);
+        assert.ok(ratio >= 4.5, `${mode} ${role} on ${surface}: ${ratio.toFixed(2)}:1 < 4.5`);
+      }
+    }
+  }
 });
 
 test("terminals: 16 colours each", () => {
