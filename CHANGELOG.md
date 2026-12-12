@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/literallyJoel/bandstand/compare/v0.2.0...v0.2.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **t3code:** use readable status colours for toast and context counter text ([#11](https://github.com/literallyJoel/bandstand/issues/11)) ([3d8980e](https://github.com/literallyJoel/bandstand/commit/3d8980e696d166a0f8cda76ad6e6f770c9305445))
+
 ## [0.2.0](https://github.com/literallyJoel/bandstand/compare/v0.1.0...v0.2.0) (2026-12-12)
 
 
