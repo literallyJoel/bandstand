@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import ts from "typescript";
 import { meta, fonts, radius, ink } from "../src/palette.mjs";
-import { resolved, font } from "../src/lib.mjs";
+import { bandsGradient, font, graphPaperGradient, resolved } from "../src/lib.mjs";
 
 const theme = {
   name: "theme",
@@ -14,6 +14,14 @@ const theme = {
     // shadcn recognises literal colours when generating Tailwind's --color-* aliases.
     light: { radius, ...ink, ...resolved("light").ui },
     dark: resolved("dark").ui,
+  },
+  css: {
+    "@utility bg-graph-paper": { "background-image": graphPaperGradient, "background-size": "24px 24px" },
+    "@utility bands-top": {
+      "background-image": bandsGradient,
+      "background-size": "100% 0.35rem",
+      "background-repeat": "no-repeat",
+    },
   },
 };
 

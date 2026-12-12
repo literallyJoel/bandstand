@@ -87,6 +87,17 @@
           "positive": "#a8ddbb",
           "positive-fill": "#29473f"
         }
+      },
+      "css": {
+        "@utility bg-graph-paper": {
+          "background-image": "linear-gradient(to right, color-mix(in srgb, var(--grid-line) 23%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--grid-line) 23%, transparent) 1px, transparent 1px)",
+          "background-size": "24px 24px"
+        },
+        "@utility bands-top": {
+          "background-image": "linear-gradient(to right, var(--orange) 0% 25%, var(--sun) 25% 50%, var(--pink) 50% 75%, var(--teal) 75% 100%)",
+          "background-size": "100% 0.35rem",
+          "background-repeat": "no-repeat"
+        }
       }
     },
     {
@@ -131,6 +142,20 @@
       "files": [
         {
           "path": "registry/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "band-stripe",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "literallyJoel/bandstand/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/band-stripe.tsx",
           "type": "registry:ui"
         }
       ]
@@ -285,6 +310,23 @@
       ]
     },
     {
+      "name": "settings-section",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "literallyJoel/bandstand/surface",
+        "literallyJoel/bandstand/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/settings-section.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sonner",
       "type": "registry:ui",
       "dependencies": [
@@ -294,6 +336,37 @@
       "files": [
         {
           "path": "registry/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-badge",
+      "type": "registry:ui",
+      "dependencies": [],
+      "registryDependencies": [
+        "literallyJoel/bandstand/badge",
+        "literallyJoel/bandstand/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/status-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "surface",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "literallyJoel/bandstand/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/surface.tsx",
           "type": "registry:ui"
         }
       ]

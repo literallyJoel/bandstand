@@ -1,5 +1,9 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
+import { Settings } from "lucide-react"
+import { BandStripe } from "@/components/ui/band-stripe"
+import { SettingsSection } from "@/components/ui/settings-section"
+import { StatusBadge } from "@/components/ui/status-badge"
 import { renderToStaticMarkup as render } from "react-dom/server"
 import { Button } from "@/components/ui/button"
 import { Combobox, ComboboxInput } from "@/components/ui/combobox"
@@ -46,7 +50,43 @@ test("ComboboxInput renders a labelled trigger and disables both controls", () =
 })
 
 test("Button lets callers replace the default hard shadow", () => {
+  assert.match(render(<Button>Raised</Button>), /shadow-\[/)
   const html = render(<Button className="shadow-none">Flat</Button>)
   assert.match(html, /(?: |")shadow-none(?: |")/)
   assert.doesNotMatch(html, /shadow-\[/)
+})
+
+test("SettingsSection renders a labelled surface with its action and content", () => {
+  const html = render(
+    <SettingsSection
+      title="Appearance"
+      icon={Settings}
+      description="Choose a theme"
+      action={<Button>Reset</Button>}
+      accent="teal"
+    >
+      <BandStripe />
+      Theme choices
+    </SettingsSection>
+  )
+  const heading = html.match(/<h2 [^>]*id="([^"]+)"/)
+  assert.ok(heading)
+  assert.ok(html.includes(`aria-labelledby="${heading[1]}"`))
+  assert.match(html, /^<section [^>]*data-slot="settings-section"/)
+  assert.match(html, /<button [^>]*>Reset<\/button>/)
+  assert.match(html, /bands-top/)
+  assert.match(html, /Theme choices/)
+})
+
+test("StatusBadge retains Badge composition and replaces both outline fills", () => {
+  const html = render(
+    <StatusBadge tone="positive" render={<a href="/jobs" />}>
+      Passed
+    </StatusBadge>
+  )
+  assert.match(html, /^<a [^>]*href="\/jobs"/)
+  assert.match(html, /data-slot="status-badge"/)
+  assert.match(html, /text-positive/)
+  assert.match(html, /var\(--positive-fill\)/)
+  assert.doesNotMatch(html, /bg-input/)
 })

@@ -81,15 +81,15 @@ For other tools, `tokens.json` contains the resolved light and dark palettes.
 
 ### shadcn/ui registry
 
-In a React project set up with shadcn/ui, Tailwind CSS v4 and CSS variables, install the Bandstand theme and the components you need. For example, to add a button, run the following from your project root.
+From a React project set up with shadcn/ui, Tailwind CSS v4 and CSS variables, run this command to install the theme and a button.
 
 ```sh
 npx shadcn@latest add literallyJoel/bandstand/theme literallyJoel/bandstand/button
 ```
 
-The theme updates your global stylesheet. Use the `.dark` class for dark mode and load the fonts separately. Components use Base UI and install their dependencies automatically. Review prompts before replacing components you’ve customised.
+The theme updates your global stylesheet and adds the `bg-graph-paper` and `bands-top` utilities. Use the `.dark` class for dark mode and load the fonts separately. Components use Base UI and install their dependencies automatically. Review prompts before replacing components you’ve customised.
 
-Browse [all components](registry/ui/) or run `npx shadcn@latest list literallyJoel/bandstand`. To pin an item, append `#` and a release tag or full commit SHA that contains the registry to its address. [shadcn resolves dependencies separately](https://ui.shadcn.com/docs/registry/github#dependency-refs), so Bandstand’s component dependencies still come from the default branch.
+Browse [all components](registry/ui/) or run `npx shadcn@latest list literallyJoel/bandstand`. To pin an item, append `#` followed by a release tag or full commit SHA to its address. Choose a revision that includes the registry. [shadcn resolves dependencies separately](https://ui.shadcn.com/docs/registry/github#dependency-refs), so Bandstand’s component dependencies still come from the default branch.
 
 ### Android
 

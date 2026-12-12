@@ -1,7 +1,7 @@
 // Colour helpers and the shared "semantic" layer that editor-style targets
 // (VS Code, Zed, T3 Code) map from, so they all agree on what a sidebar,
 // selection or diff colour is.
-import { modes, ink } from "./palette.mjs";
+import { bands, modes, ink } from "./palette.mjs";
 
 // ---------- colour maths ----------
 const toRgb = (hex) => {
@@ -48,6 +48,14 @@ export const resolved = (mode) => {
 
 /** A font stack as a CSS font-family value. */
 export const font = (list) => list.map((f) => (/\s/.test(f) ? `"${f}"` : f)).join(", ");
+
+// CSS gradients resolve their colours where they are applied.
+export const bandsGradient = `linear-gradient(to right, ${bands.map((name, i) =>
+  `var(--${name}) ${i * 100 / bands.length}% ${(i + 1) * 100 / bands.length}%`
+).join(", ")})`;
+export const graphPaperGradient = ["right", "bottom"].map((direction) =>
+  `linear-gradient(to ${direction}, color-mix(in srgb, var(--grid-line) 23%, transparent) 1px, transparent 1px)`
+).join(", ");
 
 // ---------- semantic roles ----------
 /** Editor-oriented roles for one mode, derived from the canonical palette. */
