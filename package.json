@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs --strict --check-registry && node --test",
+    "test": "node build.mjs --strict --check-registry && tsc && tsx --test test/*.test.mjs test/*.test.tsx",
     "release": "node release.mjs",
     "install-themes": "node install.mjs"
   },
@@ -17,12 +17,25 @@
     "@resvg/resvg-js": "^2.6.2"
   },
   "devDependencies": {
+    "@base-ui/react": "1.9.0",
     "@clack/prompts": "1.9.0",
     "@tailwindcss/cli": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
     "esbuild": "0.28.2",
     "jsonc-parser": "3.3.1",
     "luaparse": "0.3.1",
+    "lucide-react": "1.89.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sonner": "2.0.8",
+    "tailwind-merge": "3.7.3",
     "tailwindcss": "4.3.5",
-    "toml-eslint-parser": "0.10.0"
+    "toml-eslint-parser": "0.10.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
   }
 }
