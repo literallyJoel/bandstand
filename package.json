@@ -1,6 +1,6 @@
 {
   "name": "bandstand-theme",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Bandstand light and dark themes for editors, terminals, and apps.",
   "type": "module",
