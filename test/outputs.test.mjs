@@ -213,3 +213,16 @@ test("shadcn: each item declares the files and packages its bundle imports", () 
     }
   }
 });
+
+test("shadcn: Tailwind builds both background utilities with the stylesheet's gradients", async () => {
+  const { compile } = await import("tailwindcss");
+  const css = read("css/bandstand.css");
+  for (const [name, variable] of [["bands-top", "bands"], ["bg-graph-paper", "graph-paper"]]) {
+    const rule = `@utility ${name}`;
+    const body = Object.entries(theme.css[rule]).map(([key, value]) => `${key}: ${value};`).join("\n");
+    const compiler = await compile(`${rule} { ${body} }\n@tailwind utilities;`);
+    const output = compiler.build([name]);
+    const gradient = css.match(new RegExp(`--${variable}: ([^;]+);`))[1];
+    assert.ok(output.includes(`background-image: ${gradient};`), name);
+  }
+});

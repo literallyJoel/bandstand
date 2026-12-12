@@ -1,15 +1,12 @@
 // Plain CSS custom properties and a Tailwind v4 theme on top of them.
-import { meta, fonts, radius, bands, ink, modes } from "../src/palette.mjs";
-import { font } from "../src/lib.mjs";
+import { meta, fonts, radius, ink, modes } from "../src/palette.mjs";
+import { bandsGradient, font, graphPaperGradient } from "../src/lib.mjs";
 
 const HEADER = `/* ${meta.name}: generated from src/palette.mjs. Do not edit by hand. */\n`;
 const value = (v) => (v.startsWith("@") ? `var(--${v.slice(1)})` : v);
 // --bands and --graph-paper reference other variables, so they are repeated in
 // every block: a var() is resolved where it is declared, not where it is used.
-const derived =
-  `  --bands: linear-gradient(to right, ${bands.map((b, i) => `var(--${b}) ${i * 25}% ${(i + 1) * 25}%`).join(", ")});\n` +
-  `  --graph-paper: linear-gradient(to right, color-mix(in srgb, var(--grid-line) 23%, transparent) 1px, transparent 1px), ` +
-  `linear-gradient(to bottom, color-mix(in srgb, var(--grid-line) 23%, transparent) 1px, transparent 1px);\n`;
+const derived = `  --bands: ${bandsGradient};\n  --graph-paper: ${graphPaperGradient};\n`;
 const block = (selector, mode, extra = "") =>
   `${selector} {\n  color-scheme: ${mode};\n${extra}` +
   Object.entries(modes[mode].ui).map(([k, v]) => `  --${k}: ${value(v)};`).join("\n") +
